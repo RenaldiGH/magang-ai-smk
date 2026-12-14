@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bumi Puzzle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Capriola&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing">
+<!-- Latar alam beranda: matahari, awan, bukit, pepohonan, rumput dan bunga, burung, kupu-kupu, daun gugur (lihat js/alam.js) -->
+<div class="alam" id="alam" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="pohonBulat" viewBox="0 0 100 150">
+        <path d="M45 150 L47 92 Q50 86 53 92 L55 150Z" fill="var(--batang,#b98f78)"/>
+        <path d="M50 112 Q38 104 32 94" stroke="var(--batang,#b98f78)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="30" cy="80" r="24" fill="var(--d2,#9fd3a3)"/>
+        <circle cx="70" cy="78" r="26" fill="var(--d2,#9fd3a3)"/>
+        <circle cx="50" cy="52" r="34" fill="var(--d1,#b8e2b2)"/>
+        <circle cx="40" cy="42" r="12" fill="#fff" opacity=".22"/>
+      </symbol>
+      <symbol id="pohonCemara" viewBox="0 0 100 150">
+        <rect x="45" y="118" width="10" height="32" rx="3" fill="var(--batang,#a8806c)"/>
+        <path d="M50 4 L80 56 L20 56Z" fill="var(--d1,#a9dbc0)"/>
+        <path d="M50 30 L88 92 L12 92Z" fill="var(--d2,#8fcdb0)"/>
+        <path d="M50 62 L94 124 L6 124Z" fill="var(--d1,#a9dbc0)"/>
+        <path d="M50 10 L40 28" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+      </symbol>
+      <symbol id="semak" viewBox="0 0 120 60">
+        <circle cx="30" cy="40" r="22" fill="var(--d2,#a5d6a6)"/>
+        <circle cx="90" cy="40" r="22" fill="var(--d2,#a5d6a6)"/>
+        <circle cx="60" cy="30" r="28" fill="var(--d1,#bfe5b7)"/>
+        <circle cx="50" cy="26" r="4" fill="#ffd1dc"/><circle cx="74" cy="36" r="4" fill="#fff2b3"/>
+      </symbol>
+      <symbol id="rumputT" viewBox="0 0 30 30">
+        <path d="M15 30 Q13 14 6 4 Q16 12 17 30Z M15 30 Q18 12 26 6 Q20 16 19 30Z M12 30 Q9 20 2 16 Q10 20 15 30Z" fill="var(--d1,#8fcf98)"/>
+      </symbol>
+      <symbol id="bunga" viewBox="0 0 30 40">
+        <path d="M15 40 Q14 26 15 16" stroke="#8fcf98" stroke-width="2.5" fill="none"/>
+        <g fill="var(--kelopak,#ffc1d0)"><circle cx="15" cy="7" r="5"/><circle cx="21" cy="12" r="5"/><circle cx="18" cy="19" r="5"/><circle cx="12" cy="19" r="5"/><circle cx="9" cy="12" r="5"/></g>
+        <circle cx="15" cy="13" r="3.6" fill="#ffe08a"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="matahari"></div>
+  <div class="awan-alam" style="--y:9vh;--s:1;--t:95s;--d:-20s"></div>
+  <div class="awan-alam" style="--y:26vh;--s:.7;--t:120s;--d:-70s"></div>
+  <div class="awan-alam" style="--y:15vh;--s:.85;--t:105s;--d:-45s"></div>
+  <div class="awan-alam" style="--y:38vh;--s:.55;--t:140s;--d:-110s"></div>
+  <svg class="bukit" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path d="M0 150 Q220 60 470 130 T960 110 T1440 90 V320 H0Z" fill="#d8efd4"/>
+    <path d="M0 210 Q300 130 610 200 T1180 170 T1440 180 V320 H0Z" fill="#c3e6c1"/>
+    <path d="M0 260 Q360 215 760 255 T1440 240 V320 H0Z" fill="#b0dcb2"/>
+  </svg>
+  <div class="hutan">
+    <svg class="pohon" style="--x:1%;--b:9vh;--s:15;--w:7s;--d1:#bfe5b7;--d2:#a2d6a6"><use href="#pohonBulat"/></svg>
+    <svg class="pohon" style="--x:8.5%;--b:6vh;--s:11;--w:9s"><use href="#pohonCemara"/></svg>
+    <svg class="pohon" style="--x:14%;--b:3vh;--s:9;--w:6s;--d1:#cfe9b3;--d2:#b2dba0"><use href="#pohonBulat"/></svg>
+    <svg class="pohon kecil-hilang" style="--x:21%;--b:1.5vh;--s:7;--w:8s;--d1:#b9e3c6;--d2:#9fd2b6"><use href="#pohonCemara"/></svg>
+    <svg class="pohon kecil-hilang" style="--x:75%;--b:2vh;--s:8;--w:7.5s;--d1:#d6ecb5;--d2:#bcdea4"><use href="#pohonBulat"/></svg>
+    <svg class="pohon" style="--x:81%;--b:5vh;--s:11;--w:8.5s;--d1:#b9e3c6;--d2:#9fd2b6"><use href="#pohonCemara"/></svg>
+    <svg class="pohon" style="--x:87%;--b:8vh;--s:16;--w:7s;--d1:#c6e8b9;--d2:#a8d9a8"><use href="#pohonBulat"/></svg>
+    <svg class="semak" style="--x:5%;--b:1vh;--s:9"><use href="#semak"/></svg>
+    <svg class="semak" style="--x:90%;--b:.5vh;--s:8;--d1:#c9e8bd;--d2:#addca9"><use href="#semak"/></svg>
+  </div>
+  <div class="rumput" id="alamRumput"></div>
+  <div class="langit-burung" id="alamLangit"></div>
+</div>
+<main class="hero">
+  <div class="planet-jalur" id="planetJalur" aria-hidden="true">
+    <img class="planet-gulir" src="img/planet-1.webp" alt="" width="360" height="360" style="--i:0">
+    <img class="planet-gulir" src="img/planet-2.webp" alt="" width="360" height="360" style="--i:1">
+    <img class="planet-gulir" src="img/planet-3.webp" alt="" width="360" height="360" style="--i:2">
+    <img class="planet-gulir" src="img/planet-4.webp" alt="" width="360" height="360" style="--i:3">
+  </div>
+  <script>
+  // Jumlah putaran disesuaikan dengan jarak tempuh supaya planet terlihat benar-benar menggelinding, bukan tergelincir
+  (function () {
+    var j = document.getElementById("planetJalur");
+    function hitung() {
+      var uk = j.offsetHeight || 150, jarak = window.innerWidth + uk;
+      j.style.setProperty("--putaran", (jarak / (Math.PI * uk * 0.72)).toFixed(3) + "turn");
+    }
+    hitung();
+    window.addEventListener("resize", hitung);
+  })();
+  </script>
+  <h1>Bumi Puzzle</h1>
+  <p class="slogan">Putar planet mungil, pasang kepingan puzzle ke lubang-lubangnya, dan nikmati musik santai.</p>
+  <a class="tombol-utama" id="mulai" href="game.html">Mulai main</a>
+</main>
+<section class="peta" aria-labelledby="judulPeta">
+  <h2 id="judulPeta">Peta Level</h2>
+  <p class="peta-petunjuk">Geser ke kiri atau kanan, ketuk kartu untuk main</p>
+  <div class="uv-wrapper" id="petaPutar">
+    <div class="uv-inner" id="petaKartu">
+      <a class="uv-card" href="game.html" data-level="0" draggable="false" style="--color-card: 142, 252, 157;" aria-label="Level 1, Padang Hijau, 8 lubang">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-no">1</span>
+          <i class="uv-gembok"></i>
+          <i class="uv-planet tema-padang"></i>
+          <b>Padang Hijau</b>
+          <small>8 lubang</small>
+        </div>
+      </a>
+      <div class="uv-card" aria-hidden="true" style="--color-card: 142, 249, 252;">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-tanya">?</span>
+          <b>Segera</b>
+          <small>peta baru</small>
+        </div>
+      </div>
+      <a class="uv-card" href="game.html" data-level="1" draggable="false" style="--color-card: 252, 208, 142;" aria-label="Level 2, Lembah Emas, 12 lubang">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-no">2</span>
+          <i class="uv-gembok"></i>
+          <i class="uv-planet tema-lembah"></i>
+          <b>Lembah Emas</b>
+          <small>12 lubang</small>
+        </div>
+      </a>
+      <div class="uv-card" aria-hidden="true" style="--color-card: 252, 252, 142;">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-tanya">?</span>
+          <b>Segera</b>
+          <small>peta baru</small>
+        </div>
+      </div>
+      <a class="uv-card" href="game.html" data-level="2" draggable="false" style="--color-card: 252, 142, 239;" aria-label="Level 3, Pulau Karang, 20 lubang">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-no">3</span>
+          <i class="uv-gembok"></i>
+          <i class="uv-planet tema-karang"></i>
+          <b>Pulau Karang</b>
+          <small>20 lubang</small>
+        </div>
+      </a>
+      <div class="uv-card" aria-hidden="true" style="--color-card: 142, 202, 252;">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-tanya">?</span>
+          <b>Segera</b>
+          <small>peta baru</small>
+        </div>
+      </div>
+      <a class="uv-card" href="game.html" data-level="3" draggable="false" style="--color-card: 204, 142, 252;" aria-label="Level 4, Pulau Senja, 32 lubang">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-no">4</span>
+          <i class="uv-gembok"></i>
+          <i class="uv-planet tema-senja"></i>
+          <b>Pulau Senja</b>
+          <small>32 lubang</small>
+        </div>
+      </a>
+      <div class="uv-card" aria-hidden="true" style="--color-card: 252, 142, 142;">
+        <div class="uv-face">
+          <div class="uv-img"></div>
+          <span class="uv-tanya">?</span>
+          <b>Segera</b>
+          <small>peta baru</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var KUNCI = "bumi-puzzle-v1", JUMLAH = [8, 12, 20, 32];
+  // Progres selalu dibaca ulang dari localStorage, bukan disimpan sejak halaman dibuka:
+  // beranda bisa dipulihkan dari cache tombol Kembali dengan data lama.
+  function bacaProgres() {
+    var t = null;
+    try { t = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) {}
+    if (!t || typeof t.level !== "number" || !t.placed) t = { level: 0, placed: {}, waktu: {} };
+    if (!t.waktu || typeof t.waktu !== "object") t.waktu = {};
+    if (typeof t.tertinggi !== "number" || t.tertinggi < t.level) t.tertinggi = t.level;
+    return t;
+  }
+  function tuntas(t, i) { return (t.placed[i] || []).length >= JUMLAH[i]; }
+  // Pilih level i; level lama yang sudah tuntas dimulai ulang agar bisa dimainkan lagi
+  function terapkan(t, i) {
+    t.level = i;
+    if (i < t.tertinggi && tuntas(t, i)) { t.placed[i] = []; t.waktu[i] = 0; }
+    return t;
+  }
+  var awalP = bacaProgres(), level = awalP.level;
+  var wadah = document.getElementById("petaPutar");
+  var kartu = Array.prototype.slice.call(document.querySelectorAll("#petaKartu .uv-card"));
+  var n = kartu.length;
+  var geser = { aktif: false, gerak: false, id: null, x: 0, awal: 0, lx: 0, lt: 0, v: 0 };
+
+  // Status kunci: diperbarui saat dibuka, saat kembali lewat tombol Kembali, dan saat tab aktif lagi
+  function perbaruiKunci() {
+    var t = bacaProgres();
+    kartu.forEach(function (k) {
+      if (!k.hasAttribute("data-level")) return;
+      var i = +k.getAttribute("data-level"), kunci = i > t.tertinggi;
+      if (!k.dataset.label) k.dataset.label = k.getAttribute("aria-label");
+      k.classList.toggle("terkunci", kunci);
+      k.setAttribute("aria-label", k.dataset.label + (kunci ? ", terkunci" : ""));
+      if (kunci) { k.setAttribute("aria-disabled", "true"); k.removeAttribute("href"); k.tabIndex = -1; }
+      else { k.removeAttribute("aria-disabled"); k.setAttribute("href", k.dataset.href || k.getAttribute("href")); k.removeAttribute("tabindex"); }
+    });
+  }
+  kartu.forEach(function (k) { if (k.hasAttribute("href")) k.dataset.href = k.getAttribute("href"); });
+  perbaruiKunci();
+  window.addEventListener("pageshow", perbaruiKunci);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) perbaruiKunci(); });
+
+  // Klik kartu untuk masuk ke level itu
+  kartu.forEach(function (k) {
+    if (!k.hasAttribute("data-level")) return;
+    var i = +k.getAttribute("data-level");
+    k.addEventListener("click", function (e) {
+      var b = bacaProgres();
+      if (i > b.tertinggi || geser.gerak) { e.preventDefault(); return; }
+      if (i === b.level && !(i < b.tertinggi && tuntas(b, i))) return;
+      terapkan(b, i);
+      try { localStorage.setItem(KUNCI, JSON.stringify(b)); } catch (er) {}
+    });
+  });
+
+  // Putaran: pos = posisi kartu yang sedang di tengah (dalam satuan kartu)
+  var hemat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LAJU = hemat ? 0.1 : 0.60;            // tambah sendiri
+  var awal = kartu.findIndex(function (k) { return k.getAttribute("data-level") === String(Math.min(level, 3)); });
+  var pos = awal < 0 ? 0 : awal, laju = LAJU, jarak = 90, fokus = null, tLalu = 0;
+
+  function ukur() { jarak = (kartu[0].offsetWidth || 150) * 0.62; }
+  function selisih(i) { var d = ((i - pos) % n + n) % n; return d >= n / 2 ? d - n : d; }
+  function gambar() {
+    for (var i = 0; i < n; i++) {
+      var d = selisih(i), a = Math.abs(d), t = Math.max(0, 1 - a);
+      var x = (a < 1 ? a : 1 + (a - 1) * 0.72) * jarak * (d < 0 ? -1 : 1);
+      var sk = 1 + 0.3 * t - 0.1 * Math.min(a, 3);
+      var y = -18 * t + 6 * Math.min(a, 3);
+      var ry = Math.max(-38, Math.min(38, -d * 16));
+      var k = kartu[i].style;
+      k.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + (-a * 60).toFixed(1) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + sk.toFixed(3) + ")";
+      k.zIndex = String(100 - Math.round(a * 10));
+      k.opacity = a > 3 ? Math.max(0, 1 - (a - 3) / 0.6).toFixed(2) : "1";
+      k.setProperty("--t", t.toFixed(3));
+    }
+  }
+  function putar(waktu) {
+    var dt = tLalu ? Math.min(0.05, (waktu - tLalu) / 1000) : 0;
+    tLalu = waktu;
+    if (fokus !== null) {
+      var target = pos + selisih(fokus);
+      pos += (target - pos) * (1 - Math.exp(-dt * 8));
+      laju = LAJU;
+    } else if (!geser.aktif) {
+      laju += (LAJU - laju) * (1 - Math.exp(-dt * 2.5));   // luncuran setelah dilepas kembali ke laju otomatis
+      pos += laju * dt;
+    }
+    pos = ((pos % n) + n) % n;
+    gambar();
+    requestAnimationFrame(putar);
+  }
+
+  // Seret dengan mouse atau jari; setelah dilepas putaran otomatis berlanjut
+  wadah.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  wadah.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    geser.aktif = true; geser.gerak = false; geser.id = e.pointerId;
+    geser.x = geser.lx = e.clientX; geser.awal = pos; geser.lt = performance.now(); geser.v = 0;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!geser.aktif || e.pointerId !== geser.id) return;
+    var dx = e.clientX - geser.x;
+    if (!geser.gerak && Math.abs(dx) > 6) { geser.gerak = true; wadah.classList.add("menyeret"); }
+    if (!geser.gerak) return;
+    pos = geser.awal - dx / jarak;
+    var kini = performance.now(), dt = (kini - geser.lt) / 1000;
+    if (dt > 0) geser.v = geser.v * 0.6 + (-(e.clientX - geser.lx) / jarak / dt) * 0.4;
+    geser.lx = e.clientX; geser.lt = kini;
+  });
+  function lepas(e) {
+    if (!geser.aktif || e.pointerId !== geser.id) return;
+    geser.aktif = false; wadah.classList.remove("menyeret");
+    if (geser.gerak) {
+      laju = performance.now() - geser.lt > 120 ? 0 : Math.max(-6, Math.min(6, geser.v));
+      setTimeout(function () { geser.gerak = false; }, 60);   // cegah klik tak sengaja setelah menyeret
+    }
+  }
+  window.addEventListener("pointerup", lepas);
+  window.addEventListener("pointercancel", lepas);
+
+  // Navigasi keyboard: kartu yang difokus dibawa ke tengah
+  kartu.forEach(function (k, i) {
+    k.addEventListener("focus", function () { if (k.matches(":focus-visible")) fokus = i; });
+    k.addEventListener("blur", function () { if (fokus === i) fokus = null; });
+  });
+
+  ukur(); gambar();
+  window.addEventListener("resize", ukur);
+  requestAnimationFrame(putar);
+})();
+</script>
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem("bumi-puzzle-v1"));
+    if (s && typeof s.level === "number") {
+      var jml = (s.placed && s.placed[s.level] || []).length;
+      document.getElementById("mulai").textContent = "Lanjutkan level " + (s.level + 1) + (jml ? " (" + jml + " terpasang)" : "");
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="js/alam.js"></script>
+</body>
+</html>
